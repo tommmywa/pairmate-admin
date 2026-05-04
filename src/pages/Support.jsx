@@ -1,0 +1,92 @@
+import React, { useState } from 'react';
+import { Card } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
+import { Badge } from '../components/ui/Badge';
+import { Send } from 'lucide-react';
+import { ticketsData } from '../utils/mockData';
+import styles from './Support.module.css';
+
+export const Support = () => {
+  const [activeTicket, setActiveTicket] = useState(ticketsData[0]);
+
+  const getStatusVariant = (status) => {
+    switch(status) {
+      case 'Open': return 'danger';
+      case 'Pending': return 'warning';
+      case 'Resolved': return 'success';
+      default: return 'neutral';
+    }
+  };
+
+  return (
+    <div>
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>Support Tickets</h1>
+        <p className={styles.pageSubtitle}>Manage and resolve user issues and inquiries.</p>
+      </div>
+
+      <div className={styles.grid}>
+        <Card noPadding>
+          <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-color)' }}>
+            <h3 style={{ margin: 0, fontSize: '1.125rem' }}>Inbox</h3>
+          </div>
+          <div>
+            {ticketsData.map(ticket => (
+              <div 
+                key={ticket.id}
+                className={`${styles.ticketItem} ${activeTicket.id === ticket.id ? styles.active : ''}`}
+                onClick={() => setActiveTicket(ticket)}
+              >
+                <div className={styles.ticketHeader}>
+                  <span className={styles.ticketId}>{ticket.id}</span>
+                  <span className={styles.ticketDate}>{ticket.date}</span>
+                </div>
+                <div className={styles.ticketSubject}>{ticket.subject}</div>
+                <div className={styles.ticketFooter}>
+                  <span className={styles.ticketUser}>{ticket.user}</span>
+                  <Badge variant={getStatusVariant(ticket.status)}>{ticket.status}</Badge>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <Card noPadding>
+          <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1.125rem' }}>{activeTicket.subject}</h3>
+              <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{activeTicket.user}</span>
+            </div>
+            <Button variant="outline" size="sm">Mark Resolved</Button>
+          </div>
+          
+          <div className={styles.chatContainer}>
+            <div className={styles.chatHistory}>
+              <div className={`${styles.message} ${styles.messageUser}`}>
+                Hi, I paid for premium yesterday but my account still says I'm on the free plan. Can you help?
+                <div className={styles.messageTime}>10:42 AM</div>
+              </div>
+              <div className={`${styles.message} ${styles.messageAdmin}`}>
+                Hello! I apologize for the inconvenience. Let me check your transaction history.
+                <div className={styles.messageTime}>10:45 AM</div>
+              </div>
+              <div className={`${styles.message} ${styles.messageAdmin}`}>
+                I see the transaction went through. I've manually upgraded your account. You should see the changes if you refresh your app.
+                <div className={styles.messageTime}>10:48 AM</div>
+              </div>
+            </div>
+            
+            <div className={styles.chatInputArea}>
+              <textarea 
+                className={styles.chatInput} 
+                rows={2} 
+                placeholder="Type your reply..."
+              ></textarea>
+              <Button variant="primary" icon={<Send size={16} />}>Reply</Button>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,28 @@
+.pageHeader {
+  margin-bottom: var(--space-xxl);
+}
+
+.pageTitle {
+  font-size: 36px; /* display-sm */
+  font-weight: 400;
+  color: var(--color-ink);
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.5px;
+}
+
+.pageSubtitle {
+  color: var(--color-body);
+  font-size: 16px; /* body-md */
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xxl);
+}
+
+.chartContainer {
+  height: 400px;
+  width: 100%;
+}

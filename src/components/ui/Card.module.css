@@ -1,0 +1,37 @@
+.card {
+  background-color: var(--color-canvas);
+  border-radius: var(--rounded-xl);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-hairline);
+  transition: var(--transition);
+  color: var(--color-ink);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.noPadding {
+  padding: 0;
+}
+
+.cardHeader {
+  margin-bottom: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardTitle {
+  font-size: 18px; /* title-md */
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+/* For dark mode hero variations if needed */
+.cardDark {
+  background-color: var(--color-surface-dark-elevated);
+  color: var(--color-on-dark);
+  border: none;
+}

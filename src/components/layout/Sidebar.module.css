@@ -1,0 +1,97 @@
+.sidebar {
+  width: 250px;
+  background-color: var(--color-surface-soft);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  border-right: 1px solid var(--color-hairline);
+}
+
+.logo {
+  padding: 24px;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.nav {
+  flex: 1;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--rounded-md);
+  color: var(--color-body);
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 14px; /* nav-link */
+}
+
+.navItem:hover {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+}
+
+.navItemActive {
+  background-color: var(--color-canvas);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.navItemActive:hover {
+  background-color: var(--color-canvas);
+}
+
+.user {
+  padding: 24px;
+  border-top: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rounded-full);
+  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.userRole {
+  font-size: 13px; /* caption */
+  color: var(--color-muted);
+}

@@ -1,0 +1,81 @@
+.topbar {
+  height: 64px; /* matches top-nav-light */
+  background-color: var(--color-canvas);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-surface-strong);
+  border-radius: var(--rounded-pill);
+  padding: 12px 20px;
+  height: 44px;
+  width: 300px;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.search:focus-within {
+  background-color: var(--color-canvas);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--accent-green-light); /* fallback used if variable exists, but wait, I can use primary with opacity */
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  outline: none;
+  margin-left: 12px;
+  width: 100%;
+  font-size: 16px; /* body-md */
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.searchInput::placeholder {
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.iconButton {
+  position: relative;
+  color: var(--color-body);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconButton:hover {
+  color: var(--color-ink);
+}
+
+.notificationBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--color-semantic-down);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,119 @@
+.pageHeader {
+  margin-bottom: var(--space-xxl);
+}
+
+.pageTitle {
+  font-size: 36px; /* display-sm */
+  font-weight: 400;
+  color: var(--color-ink);
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.5px;
+}
+
+.pageSubtitle {
+  color: var(--color-body);
+  font-size: 16px; /* body-md */
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xxl);
+}
+
+.kpiValue {
+  font-size: 44px; /* display-md */
+  font-weight: 400;
+  color: var(--color-ink);
+  margin-top: var(--space-sm);
+  letter-spacing: -1px;
+  font-family: var(--font-sans); /* CoinbaseDisplay analog */
+}
+
+.kpiLabel {
+  font-size: 14px; /* body-sm */
+  color: var(--color-body);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpiTrend {
+  font-family: var(--font-mono);
+  font-size: 18px; /* number-display */
+  color: var(--color-semantic-up);
+  font-weight: 500;
+}
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xxl);
+}
+
+@media (max-width: 1024px) {
+  .chartGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartContainer {
+  height: 300px;
+  width: 100%;
+}
+
+.recentActivity {
+  margin-top: var(--space-md);
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-base) 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.activityItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activityLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+}
+
+.activityIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activityInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityAction {
+  font-weight: 600;
+  font-size: 16px; /* title-sm */
+  color: var(--color-ink);
+}
+
+.activityUser {
+  font-size: 14px; /* body-sm */
+  color: var(--color-body);
+}
+
+.activityTime {
+  font-size: 13px; /* caption */
+  color: var(--color-muted);
+}

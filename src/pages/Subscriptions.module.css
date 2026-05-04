@@ -1,0 +1,93 @@
+.pageHeader {
+  margin-bottom: var(--space-xxl);
+}
+
+.pageTitle {
+  font-size: 36px; /* display-sm */
+  font-weight: 400;
+  color: var(--color-ink);
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.5px;
+}
+
+.pageSubtitle {
+  color: var(--color-body);
+  font-size: 16px; /* body-md */
+}
+
+.plansGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xxl);
+}
+
+.planCard {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+  border-radius: var(--rounded-xl);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+}
+
+.planCardPrimary {
+  background-color: var(--color-surface-dark);
+  color: var(--color-on-dark);
+  border: none;
+}
+
+.planHeader {
+  margin-bottom: var(--space-lg);
+}
+
+.planName {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.planPrice {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.planCardPrimary .planPrice {
+  color: var(--color-on-dark);
+}
+
+.planPrice span {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-body);
+}
+
+.planCardPrimary .planPrice span {
+  color: var(--color-on-dark-soft);
+}
+
+.planFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 16px; /* body-md */
+  color: var(--color-body);
+}
+
+.planCardPrimary .feature {
+  color: var(--color-on-dark-soft);
+}
+
+.featureIcon {
+  color: var(--color-primary);
+}
