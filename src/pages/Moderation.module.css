@@ -219,3 +219,8 @@
 .confirmYes_danger  { background-color: var(--color-semantic-down); }
 
 .confirmYes:hover { opacity: 0.85; }
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .grid { grid-template-columns: 1fr; }
+}

@@ -177,3 +177,8 @@
 .confirmYes:hover {
   opacity: 0.85;
 }
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .plansGrid { grid-template-columns: 1fr; margin-bottom: var(--space-xl); }
+}

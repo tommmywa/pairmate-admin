@@ -187,3 +187,11 @@
   text-align: right;
   align-self: center;
 }
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .kpiGrid { grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+  .kpiValue { font-size: 32px; }
+  .chartGrid { grid-template-columns: 1fr; margin-bottom: var(--space-xl); }
+  .chartContainer { height: 220px; }
+}

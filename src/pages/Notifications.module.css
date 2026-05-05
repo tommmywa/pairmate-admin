@@ -121,6 +121,15 @@
   }
 }
 
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .metricsRow { grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+  .formPanel { padding: var(--space-base); }
+  .formGrid { grid-template-columns: 1fr; }
+  .methodGroup { flex-wrap: wrap; }
+  .phoneContainer { padding: 20px 16px 16px; }
+}
+
 /* ── Form panel ──────────────────────────────────────────────────────────────── */
 .formPanel {
   background-color: var(--color-canvas);

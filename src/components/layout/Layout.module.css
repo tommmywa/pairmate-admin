@@ -6,13 +6,37 @@
 
 .mainWrapper {
   flex: 1;
-  margin-left: 250px; /* Width of sidebar */
+  margin-left: 250px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .content {
-  padding: var(--space-xxl); /* 48px */
+  padding: var(--space-xxl);
   flex: 1;
   overflow-x: hidden;
+}
+
+/* Mobile backdrop */
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9;
+}
+
+@media (max-width: 768px) {
+  .mainWrapper {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: var(--space-lg);
+  }
+
+  .backdrop {
+    display: block;
+  }
 }

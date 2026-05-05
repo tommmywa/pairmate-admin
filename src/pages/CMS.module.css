@@ -95,3 +95,8 @@
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-hairline);
 }
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .grid { grid-template-columns: 1fr; }
+}

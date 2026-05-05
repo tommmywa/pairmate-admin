@@ -197,3 +197,11 @@
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .grid { grid-template-columns: 1fr; }
+  .chatContainer { height: 400px; }
+  .message { max-width: 90%; font-size: 14px; }
+  .chatInputArea { padding: var(--space-sm); gap: var(--space-sm); }
+}
