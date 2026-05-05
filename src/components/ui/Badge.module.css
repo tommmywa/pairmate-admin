@@ -10,17 +10,17 @@
 }
 
 .success {
-  background-color: var(--color-surface-strong);
+  background-color: #e6f9f1;
   color: var(--color-semantic-up);
 }
 
 .danger {
-  background-color: var(--color-surface-strong);
+  background-color: #fde8ea;
   color: var(--color-semantic-down);
 }
 
 .warning {
-  background-color: var(--color-surface-strong);
+  background-color: #fef3d0;
   color: var(--color-accent-yellow);
 }
 
@@ -30,6 +30,6 @@
 }
 
 .primary {
-  background-color: var(--color-surface-strong);
-  color: var(--color-primary);
+  background-color: #e0f8f8;
+  color: var(--color-primary-active);
 }

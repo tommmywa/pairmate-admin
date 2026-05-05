@@ -144,3 +144,64 @@
   border-color: var(--color-primary);
   box-shadow: 0 0 0 2px rgba(85, 221, 224, 0.2);
 }
+
+/* ── Resolve button ──────────────────────────────────────────────────────────── */
+.resolveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  color: var(--color-body);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, min-width 0.2s ease;
+  white-space: nowrap;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.resolveBtn:hover:not(:disabled) {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+}
+
+.resolveBtnLoading {
+  color: var(--color-muted);
+  cursor: not-allowed;
+  border-color: var(--color-hairline);
+}
+
+.resolveBtnDone {
+  background-color: #e6f9f1;
+  border-color: #b3efd6;
+  color: var(--color-semantic-up);
+  cursor: default;
+}
+
+/* ── Spinner ─────────────────────────────────────────────────────────────────── */
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-hairline);
+  border-top-color: var(--color-body);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .grid { grid-template-columns: 1fr; }
+  .chatContainer { height: 400px; }
+  .message { max-width: 90%; font-size: 14px; }
+  .chatInputArea { padding: var(--space-sm); gap: var(--space-sm); }
+}

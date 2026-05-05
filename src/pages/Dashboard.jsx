@@ -2,13 +2,40 @@ import React from 'react';
 import { Card, CardHeader, CardContent } from '../components/ui/Card';
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer,
-  BarChart, Bar, PieChart, Pie, Cell
+  BarChart, Bar
 } from 'recharts';
 import { kpiData, growthData, funnelData, categoriesData, recentActivity } from '../utils/mockData';
-import { Users, TrendingUp, AlertTriangle, ShieldX, CheckCircle2 } from 'lucide-react';
+import { Users, AlertTriangle, ShieldX, CheckCircle2 } from 'lucide-react';
 import styles from './Dashboard.module.css';
 
-const COLORS = ['#10B981', '#1E293B', '#F59E0B', '#EF4444', '#64748B'];
+const CATEGORY_COLORS = ['#55DDE0', '#7B6FF0', '#F4B000', '#05B169', '#a8acb3'];
+
+const CategoryDistribution = ({ data }) => {
+  const max = Math.max(...data.map(d => d.value));
+  return (
+    <div className={styles.categoryList}>
+      {data.map((item, i) => (
+        <div key={item.name} className={styles.categoryRow}>
+          <div className={styles.categoryMeta}>
+            <span className={styles.categoryDot} style={{ background: CATEGORY_COLORS[i] }} />
+            <span className={styles.categoryName}>{item.name}</span>
+            <span className={styles.categoryCount}>{item.users.toLocaleString()}</span>
+          </div>
+          <div className={styles.categoryBarTrack}>
+            <div
+              className={styles.categoryBarFill}
+              style={{
+                width: `${(item.value / max) * 100}%`,
+                background: CATEGORY_COLORS[i],
+              }}
+            />
+          </div>
+          <span className={styles.categoryPct}>{item.value}%</span>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 export const Dashboard = () => {
   return (
@@ -69,23 +96,8 @@ export const Dashboard = () => {
 
         <Card>
           <CardHeader title="Category Distribution" />
-          <CardContent className={styles.chartContainer}>
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={categoriesData}
-                  innerRadius={60}
-                  outerRadius={80}
-                  paddingAngle={5}
-                  dataKey="value"
-                >
-                  {categoriesData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <RechartsTooltip />
-              </PieChart>
-            </ResponsiveContainer>
+          <CardContent>
+            <CategoryDistribution data={categoriesData} />
           </CardContent>
         </Card>
       </div>
@@ -96,11 +108,17 @@ export const Dashboard = () => {
           <CardContent className={styles.chartContainer}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={funnelData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                <defs>
+                  <linearGradient id="funnelGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stopColor="#55DDE0" />
+                    <stop offset="100%" stopColor="#7B6FF0" />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border-color)" />
                 <XAxis type="number" hide />
                 <YAxis dataKey="stage" type="category" axisLine={false} tickLine={false} width={120} />
                 <RechartsTooltip />
-                <Bar dataKey="count" fill="var(--accent-blue)" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="count" fill="var(--color-surface-strong)" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

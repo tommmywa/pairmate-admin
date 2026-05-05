@@ -1,5 +1,5 @@
 .topbar {
-  height: 64px; /* matches top-nav-light */
+  height: 64px;
   background-color: var(--color-canvas);
   border-bottom: 1px solid var(--color-hairline);
   display: flex;
@@ -9,6 +9,33 @@
   position: sticky;
   top: 0;
   z-index: 5;
+  gap: 16px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Hamburger — hidden on desktop */
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--rounded-sm);
+  color: var(--color-body);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.menuBtn:hover {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
 }
 
 .search {
@@ -21,12 +48,13 @@
   width: 300px;
   border: 1px solid transparent;
   transition: var(--transition);
+  flex-shrink: 0;
 }
 
 .search:focus-within {
   background-color: var(--color-canvas);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--accent-green-light); /* fallback used if variable exists, but wait, I can use primary with opacity */
+  box-shadow: 0 0 0 2px rgba(85, 221, 224, 0.2);
 }
 
 .searchInput {
@@ -35,7 +63,7 @@
   outline: none;
   margin-left: 12px;
   width: 100%;
-  font-size: 16px; /* body-md */
+  font-size: 16px;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -48,6 +76,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
+  flex-shrink: 0;
 }
 
 .iconButton {
@@ -78,4 +107,20 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .menuBtn {
+    display: flex;
+  }
+
+  .search {
+    width: 100%;
+    flex: 1;
+  }
 }

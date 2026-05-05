@@ -1,17 +1,93 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { TableContainer, Table, TableHead, TableBody, TableRow, TableHeader, TableCell } from '../components/ui/Table';
 import { Badge } from '../components/ui/Badge';
-import { Check, Edit2 } from 'lucide-react';
+import { Toast } from '../components/ui/Toast';
+import { GrantPremiumModal } from '../components/ui/GrantPremiumModal';
+import { Check, Edit2, Crown } from 'lucide-react';
 import { usersData } from '../utils/mockData';
 import styles from './Subscriptions.module.css';
 
+const CancelConfirm = ({ userName, onConfirm, onCancel }) => (
+  <div className={styles.confirmRow}>
+    <span className={styles.confirmLabel}>Cancel subscription?</span>
+    <div className={styles.confirmBtns}>
+      <button className={styles.confirmNo} onClick={onCancel}>No</button>
+      <button className={styles.confirmYes} onClick={onConfirm}>Yes, cancel</button>
+    </div>
+  </div>
+);
+
+const SubscriptionRow = ({ user, onToast }) => {
+  const [confirming, setConfirming] = useState(false);
+
+  const handleConfirm = () => {
+    setConfirming(false);
+    onToast(`Subscription cancelled for ${user.name}.`, 'danger');
+  };
+
+  const handleCancel = () => {
+    setConfirming(false);
+    onToast('Cancellation aborted.', 'warning');
+  };
+
+  return (
+    <TableRow key={user.id}>
+      <TableCell>
+        <div style={{ fontWeight: 600, color: 'var(--color-ink)' }}>{user.name}</div>
+        <div style={{ fontSize: '0.75rem', color: 'var(--color-muted)' }}>{user.email}</div>
+      </TableCell>
+      <TableCell>Premium</TableCell>
+      <TableCell><Badge variant="success">Active</Badge></TableCell>
+      <TableCell>2024-06-12</TableCell>
+      <TableCell style={{ width: '240px' }}>
+        {confirming ? (
+          <CancelConfirm
+            userName={user.name}
+            onConfirm={handleConfirm}
+            onCancel={handleCancel}
+          />
+        ) : (
+          <button className={styles.cancelBtn} onClick={() => setConfirming(true)}>
+            Cancel
+          </button>
+        )}
+      </TableCell>
+    </TableRow>
+  );
+};
+
 export const Subscriptions = () => {
   const premiumUsers = usersData.filter(u => u.plan === 'Premium');
+  const [toasts, setToasts] = useState([]);
+  const [showGrantModal, setShowGrantModal] = useState(false);
+  const [grantList, setGrantList] = useState([]);
+
+  const addToast = (message, type = 'success') => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, message, type }]);
+  };
+
+  const removeToast = (id) => setToasts(t => t.filter(x => x.id !== id));
+
+  const handleGrant = (users) => {
+    setGrantList([]);
+    const names = users.map(u => u.name).join(', ');
+    addToast(`Premium granted to ${names}.`, 'success');
+  };
 
   return (
     <div>
+      <Toast toasts={toasts} removeToast={removeToast} />
+
+      {showGrantModal && (
+        <GrantPremiumModal
+          onClose={() => setShowGrantModal(false)}
+          onGrant={handleGrant}
+        />
+      )}
+
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>Subscription Management</h1>
         <p className={styles.pageSubtitle}>Manage plans, view revenue, and handle user subscriptions.</p>
@@ -52,7 +128,9 @@ export const Subscriptions = () => {
       <Card noPadding>
         <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ margin: 0, fontSize: '1.125rem' }}>Recent Premium Subscriptions</h3>
-          <Button variant="outline" size="sm">Grant Manual Premium</Button>
+          <Button variant="outline" size="sm" icon={<Crown size={15} />} onClick={() => setShowGrantModal(true)}>
+            {grantList.length > 0 ? `Grant Premium (${grantList.length})` : 'Grant Manual Premium'}
+          </Button>
         </div>
         <TableContainer>
           <Table>
@@ -62,23 +140,12 @@ export const Subscriptions = () => {
                 <TableHeader>Plan</TableHeader>
                 <TableHeader>Status</TableHeader>
                 <TableHeader>Renewal Date</TableHeader>
-                <TableHeader>Actions</TableHeader>
+                <TableHeader style={{ width: '240px' }}>Actions</TableHeader>
               </TableRow>
             </TableHead>
             <TableBody>
               {premiumUsers.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell>
-                    <div style={{ fontWeight: 600 }}>{user.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{user.email}</div>
-                  </TableCell>
-                  <TableCell>Premium</TableCell>
-                  <TableCell><Badge variant="success">Active</Badge></TableCell>
-                  <TableCell>2024-06-12</TableCell>
-                  <TableCell>
-                    <Button variant="ghost" size="sm" style={{ color: 'var(--danger)' }}>Cancel</Button>
-                  </TableCell>
-                </TableRow>
+                <SubscriptionRow key={user.id} user={user} onToast={addToast} />
               ))}
             </TableBody>
           </Table>

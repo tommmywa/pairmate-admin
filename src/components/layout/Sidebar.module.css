@@ -10,10 +10,12 @@
   top: 0;
   z-index: 10;
   border-right: 1px solid var(--color-hairline);
+  transition: transform 0.25s ease;
 }
 
 .logo {
-  padding: 24px;
+  height: 64px;
+  padding: 0 24px;
   font-family: var(--font-sans);
   font-size: 20px;
   font-weight: 600;
@@ -22,6 +24,7 @@
   align-items: center;
   gap: 12px;
   border-bottom: 1px solid var(--color-hairline);
+  flex-shrink: 0;
 }
 
 .nav {
@@ -42,7 +45,7 @@
   color: var(--color-body);
   transition: var(--transition);
   font-weight: 500;
-  font-size: 14px; /* nav-link */
+  font-size: 14px;
 }
 
 .navItem:hover {
@@ -51,13 +54,13 @@
 }
 
 .navItemActive {
-  background-color: var(--color-canvas);
+  background-color: var(--color-surface-dark);
   color: var(--color-primary);
   box-shadow: var(--shadow-soft);
 }
 
 .navItemActive:hover {
-  background-color: var(--color-canvas);
+  background-color: var(--color-surface-dark);
 }
 
 .user {
@@ -78,6 +81,7 @@
   justify-content: center;
   font-weight: 600;
   color: var(--color-on-primary);
+  flex-shrink: 0;
 }
 
 .userInfo {
@@ -92,6 +96,19 @@
 }
 
 .userRole {
-  font-size: 13px; /* caption */
+  font-size: 13px;
   color: var(--color-muted);
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    z-index: 20;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
 }

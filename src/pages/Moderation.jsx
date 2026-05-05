@@ -1,34 +1,87 @@
 import React, { useState } from 'react';
-import { Card, CardHeader, CardContent } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
 import { TableContainer, Table, TableHead, TableBody, TableRow, TableHeader, TableCell } from '../components/ui/Table';
 import { Badge } from '../components/ui/Badge';
+import { Toast } from '../components/ui/Toast';
 import { reportsData, usersData } from '../utils/mockData';
-import { AlertTriangle, Shield, AlertCircle, Ban } from 'lucide-react';
+import { AlertTriangle, Shield, AlertCircle, Ban, ChevronRight } from 'lucide-react';
 import styles from './Moderation.module.css';
+
+// ── Inline confirm row ────────────────────────────────────────────────────────
+const ConfirmRow = ({ label, icon, tone, yesLabel, onYes, onNo }) => (
+  <div className={`${styles.confirmRow} ${styles[`confirmRow_${tone}`]}`}>
+    <span className={styles.confirmLabel}>
+      {icon}
+      {label}
+    </span>
+    <div className={styles.confirmBtns}>
+      <button className={styles.confirmNo} onClick={onNo}>Cancel</button>
+      <button className={`${styles.confirmYes} ${styles[`confirmYes_${tone}`]}`} onClick={onYes}>
+        {yesLabel}
+      </button>
+    </div>
+  </div>
+);
 
 export const Moderation = () => {
   const [selectedReport, setSelectedReport] = useState(reportsData[0]);
-  
+  const [activeAction, setActiveAction] = useState(null);
+  const [toasts, setToasts] = useState([]);
+
   const reportedUser = usersData.find(u => u.name === selectedReport.reportedUser) || usersData[0];
 
+  const addToast = (message, type = 'success') => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, message, type }]);
+  };
+
+  const removeToast = (id) => setToasts(t => t.filter(x => x.id !== id));
+
+  const cancel = () => setActiveAction(null);
+
+  const handleConfirm = (action) => {
+    cancel();
+    const messages = {
+      warning: { msg: `Warning issued to ${reportedUser.name}.`,              type: 'success' },
+      suspend: { msg: `${reportedUser.name} suspended for 7 days.`,           type: 'warning' },
+      ban:     { msg: `${reportedUser.name} has been permanently banned.`,    type: 'danger'  },
+    };
+    const { msg, type } = messages[action];
+    addToast(msg, type);
+  };
+
+  const handleDecline = (action) => {
+    cancel();
+    const labels = { warning: 'Issue Warning', suspend: 'Suspend Account', ban: 'Permanently Ban' };
+    addToast(`${labels[action]} cancelled.`, 'warning');
+  };
+
+  // Reset active action when a different report is selected
+  const handleSelectReport = (report) => {
+    setSelectedReport(report);
+    setActiveAction(null);
+  };
+
   const getSeverityVariant = (severity) => {
-    switch(severity) {
+    switch (severity) {
       case 'High':
       case 'Critical': return 'danger';
-      case 'Medium': return 'warning';
-      default: return 'neutral';
+      case 'Medium':   return 'warning';
+      default:         return 'neutral';
     }
   };
 
   return (
     <div>
+      <Toast toasts={toasts} removeToast={removeToast} />
+
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>Moderation System</h1>
         <p className={styles.pageSubtitle}>Review reported users and take necessary actions.</p>
       </div>
 
       <div className={styles.grid}>
+        {/* Report queue */}
         <Card noPadding>
           <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-color)' }}>
             <h3 style={{ margin: 0, fontSize: '1.125rem' }}>Report Queue</h3>
@@ -45,9 +98,9 @@ export const Moderation = () => {
               </TableHead>
               <TableBody>
                 {reportsData.map((report) => (
-                  <TableRow 
-                    key={report.id} 
-                    onClick={() => setSelectedReport(report)}
+                  <TableRow
+                    key={report.id}
+                    onClick={() => handleSelectReport(report)}
                     style={{ backgroundColor: selectedReport.id === report.id ? 'var(--bg-hover)' : 'transparent' }}
                   >
                     <TableCell>
@@ -68,6 +121,7 @@ export const Moderation = () => {
           </TableContainer>
         </Card>
 
+        {/* Detail panel */}
         <Card>
           <div className={styles.panelHeader}>
             <img src={reportedUser.avatar} alt={reportedUser.name} className={styles.panelAvatar} />
@@ -98,16 +152,63 @@ export const Moderation = () => {
             </p>
           </div>
 
+          {/* Actions */}
           <div className={styles.actionButtons}>
-            <Button variant="outline" icon={<Shield size={16} />} className="w-full">
-              Issue Warning
-            </Button>
-            <Button variant="outline" icon={<Ban size={16} />} className="w-full">
-              Suspend Account (7 Days)
-            </Button>
-            <Button variant="danger" icon={<AlertTriangle size={16} />} className="w-full">
-              Permanently Ban
-            </Button>
+
+            {/* Issue Warning */}
+            {activeAction === 'warning' ? (
+              <ConfirmRow
+                label="Issue Warning"
+                icon={<Shield size={15} />}
+                tone="success"
+                yesLabel="Yes, warn"
+                onYes={() => handleConfirm('warning')}
+                onNo={() => handleDecline('warning')}
+              />
+            ) : (
+              <button className={styles.actionBtn} onClick={() => setActiveAction('warning')}>
+                <Shield size={15} />
+                Issue Warning
+                <ChevronRight size={14} className={styles.actionChevron} />
+              </button>
+            )}
+
+            {/* Suspend */}
+            {activeAction === 'suspend' ? (
+              <ConfirmRow
+                label="Suspend (7 Days)"
+                icon={<Ban size={15} />}
+                tone="warning"
+                yesLabel="Yes, suspend"
+                onYes={() => handleConfirm('suspend')}
+                onNo={() => handleDecline('suspend')}
+              />
+            ) : (
+              <button className={styles.actionBtn} onClick={() => setActiveAction('suspend')}>
+                <Ban size={15} />
+                Suspend Account (7 Days)
+                <ChevronRight size={14} className={styles.actionChevron} />
+              </button>
+            )}
+
+            {/* Permanently Ban */}
+            {activeAction === 'ban' ? (
+              <ConfirmRow
+                label="Permanently Ban"
+                icon={<AlertTriangle size={15} />}
+                tone="danger"
+                yesLabel="Yes, ban"
+                onYes={() => handleConfirm('ban')}
+                onNo={() => handleDecline('ban')}
+              />
+            ) : (
+              <button className={`${styles.actionBtn} ${styles.actionBan}`} onClick={() => setActiveAction('ban')}>
+                <AlertTriangle size={15} />
+                Permanently Ban
+                <ChevronRight size={14} className={styles.actionChevron} />
+              </button>
+            )}
+
           </div>
         </Card>
       </div>
