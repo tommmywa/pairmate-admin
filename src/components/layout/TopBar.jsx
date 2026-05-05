@@ -1,6 +1,5 @@
 import React from 'react';
-import { Search, Bell, Plus } from 'lucide-react';
-import { Button } from '../ui/Button';
+import { Search, Bell } from 'lucide-react';
 import styles from './TopBar.module.css';
 
 export const TopBar = () => {
@@ -16,10 +15,6 @@ export const TopBar = () => {
       </div>
 
       <div className={styles.actions}>
-        <Button variant="outline" icon={<Plus size={16} />}>
-          Quick Action
-        </Button>
-        
         <button className={styles.iconButton}>
           <Bell size={20} />
           <span className={styles.notificationBadge}>3</span>

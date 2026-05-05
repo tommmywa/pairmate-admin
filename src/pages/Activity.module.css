@@ -1,4 +1,7 @@
 .pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   margin-bottom: var(--space-xxl);
 }
 
@@ -25,4 +28,48 @@
 .chartContainer {
   height: 400px;
   width: 100%;
+}
+
+.iconCircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Date range segmented control ───────────────────────────────────────────── */
+.rangeGroup {
+  display: flex;
+  background-color: var(--color-surface-strong);
+  border-radius: var(--rounded-pill);
+  padding: 3px;
+  gap: 2px;
+}
+
+.rangeBtn {
+  padding: 8px 18px;
+  border-radius: var(--rounded-pill);
+  border: none;
+  background: transparent;
+  color: var(--color-body);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.rangeBtn:hover {
+  color: var(--color-ink);
+}
+
+.rangeBtnActive {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
 }

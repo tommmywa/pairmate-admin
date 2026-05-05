@@ -1,0 +1,457 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 40;
+  animation: fadeIn 0.15s ease;
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 380px;
+  background-color: var(--color-canvas);
+  border-left: 1px solid var(--color-hairline);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.08);
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-hairline);
+  flex-shrink: 0;
+}
+
+.panelTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--rounded-sm);
+  color: var(--color-muted);
+  transition: var(--transition);
+}
+
+.closeBtn:hover {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+}
+
+/* ── Body ────────────────────────────────────────────────────────────────────── */
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Profile hero ────────────────────────────────────────────────────────────── */
+.profileHero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.heroAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--rounded-full);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--color-hairline);
+}
+
+.heroInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heroName {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.heroBadges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── Meta ────────────────────────────────────────────────────────────────────── */
+.metaList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-body);
+}
+
+.metaIcon {
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────────── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+/* ── Bio ─────────────────────────────────────────────────────────────────────── */
+.bio {
+  font-size: 14px;
+  color: var(--color-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Photos ──────────────────────────────────────────────────────────────────── */
+.photoGrid {
+  display: flex;
+  gap: 8px;
+}
+
+.photoThumb {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--rounded-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.photoThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photoThumbActive {
+  border-color: var(--color-primary);
+}
+
+.photoPreview {
+  width: 100%;
+  border-radius: var(--rounded-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-surface-strong);
+}
+
+.photoPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Metrics ─────────────────────────────────────────────────────────────────── */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metric {
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metricIcon {
+  color: var(--color-muted);
+  margin-bottom: 2px;
+}
+
+.metricValue {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.metricLabel {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* ── Action buttons ──────────────────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actionBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  height: 38px;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--color-hairline);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  text-align: left;
+}
+
+.actionBtn:hover {
+  background-color: var(--color-surface-strong);
+}
+
+.actionChevron {
+  margin-left: auto;
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.actionBan {
+  color: var(--color-accent-yellow);
+  border-color: var(--color-accent-yellow);
+}
+
+.actionBan:hover {
+  background-color: var(--warning-light);
+}
+
+.actionDelete {
+  color: var(--color-semantic-down);
+  border-color: var(--color-semantic-down);
+}
+
+.actionDelete:hover {
+  background-color: var(--danger-light);
+}
+
+/* ── Confirm row ─────────────────────────────────────────────────────────────── */
+.confirmRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  animation: expandIn 0.18s ease;
+}
+
+@keyframes expandIn {
+  from { opacity: 0; transform: scaleY(0.85); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+
+.confirmLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.confirmBtns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.confirmBtn {
+  padding: 5px 12px;
+  border-radius: var(--rounded-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.confirmBtnNo {
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-hairline);
+}
+
+.confirmBtnNo:hover {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+}
+
+.confirmBtnYes {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.confirmBtnYes:hover {
+  opacity: 0.85;
+}
+
+.confirmBtnYes_success {
+  background-color: var(--color-semantic-up);
+}
+
+.confirmBtnYes_warning,
+.confirmBtnYes_ban {
+  background-color: var(--color-accent-yellow);
+  color: var(--color-ink);
+}
+
+.confirmBtnYes_danger {
+  background-color: var(--color-semantic-down);
+}
+
+/* ── Edit form ───────────────────────────────────────────────────────────────── */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-md);
+  background-color: var(--color-surface-soft);
+  animation: expandIn 0.18s ease;
+}
+
+.editField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.editLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.editInput {
+  padding: 8px 12px;
+  border-radius: var(--rounded-sm);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.editInput:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(85, 221, 224, 0.2);
+}
+
+.editActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.editCancel {
+  padding: 7px 14px;
+  border-radius: var(--rounded-sm);
+  border: 1px solid var(--color-hairline);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.editCancel:hover {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+}
+
+.editSave {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--rounded-sm);
+  border: none;
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.editSave:hover {
+  opacity: 0.85;
+}

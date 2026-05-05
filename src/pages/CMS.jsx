@@ -1,14 +1,31 @@
 import React, { useState } from 'react';
 import { Card, CardHeader, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { FaqEditor } from '../components/ui/FaqEditor';
+import { LegalUploader } from '../components/ui/LegalUploader';
+import { Toast } from '../components/ui/Toast';
 import { Save } from 'lucide-react';
 import styles from './CMS.module.css';
 
 export const CMS = () => {
   const [activeSection, setActiveSection] = useState('landing');
+  const [toasts, setToasts] = useState([]);
+
+  const addToast = (message, type = 'success') => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, message, type }]);
+  };
+
+  const removeToast = (id) => setToasts(t => t.filter(x => x.id !== id));
+
+  const handlePublish = () => {
+    const labels = { landing: 'Landing Page', onboarding: 'Onboarding Flow', faqs: 'FAQs', legal: 'Legal & Privacy' };
+    addToast(`${labels[activeSection]} published successfully.`, 'success');
+  };
 
   return (
     <div>
+      <Toast toasts={toasts} removeToast={removeToast} />
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>Content Management</h1>
         <p className={styles.pageSubtitle}>Edit copy and assets for the main application.</p>
@@ -63,7 +80,13 @@ export const CMS = () => {
                 </div>
               </div>
             )}
-            {activeSection !== 'landing' && (
+            {activeSection === 'faqs' && (
+              <FaqEditor />
+            )}
+            {activeSection === 'legal' && (
+              <LegalUploader />
+            )}
+            {activeSection !== 'landing' && activeSection !== 'faqs' && activeSection !== 'legal' && (
               <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
                 Content editor for {activeSection} loads here.
               </div>
@@ -71,7 +94,7 @@ export const CMS = () => {
 
             <div className={styles.actions}>
               <Button variant="ghost">Cancel</Button>
-              <Button variant="primary" icon={<Save size={16} />}>Publish Changes</Button>
+              <Button variant="primary" icon={<Save size={16} />} onClick={handlePublish}>Publish Changes</Button>
             </div>
           </CardContent>
         </Card>

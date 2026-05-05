@@ -91,3 +91,89 @@
 .featureIcon {
   color: var(--color-primary);
 }
+
+/* ── Cancel action button ────────────────────────────────────────────────────── */
+.cancelBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--rounded-sm);
+  border: 1px solid var(--color-semantic-down);
+  background: transparent;
+  color: var(--color-semantic-down);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cancelBtn:hover {
+  background-color: var(--danger-light);
+}
+
+/* ── Inline confirm row ──────────────────────────────────────────────────────── */
+.confirmRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px 5px 12px;
+  border-radius: var(--rounded-sm);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  animation: expandIn 0.18s ease;
+  box-sizing: border-box;
+}
+
+@keyframes expandIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.confirmLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+  flex: 1;
+}
+
+.confirmBtns {
+  display: flex;
+  gap: 5px;
+}
+
+.confirmNo,
+.confirmYes {
+  padding: 4px 10px;
+  border-radius: var(--rounded-xs);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.confirmNo {
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-hairline);
+}
+
+.confirmNo:hover {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+}
+
+.confirmYes {
+  background-color: var(--color-semantic-down);
+  color: white;
+  border-color: var(--color-semantic-down);
+}
+
+.confirmYes:hover {
+  opacity: 0.85;
+}
