@@ -29,10 +29,10 @@ export const TableRow = ({ children, onClick, className = '' }) => {
   );
 };
 
-export const TableHeader = ({ children, className = '' }) => {
-  return <th className={`${styles.th} ${className}`}>{children}</th>;
+export const TableHeader = ({ children, className = '', style }) => {
+  return <th className={`${styles.th} ${className}`} style={style}>{children}</th>;
 };
 
-export const TableCell = ({ children, className = '' }) => {
-  return <td className={`${styles.td} ${className}`}>{children}</td>;
+export const TableCell = ({ children, className = '', style }) => {
+  return <td className={`${styles.td} ${className}`} style={style}>{children}</td>;
 };

@@ -3,16 +3,24 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { TableContainer, Table, TableHead, TableBody, TableRow, TableHeader, TableCell } from '../components/ui/Table';
 import { Badge } from '../components/ui/Badge';
+import { UserPanel } from '../components/ui/UserPanel';
 import { Download, Filter, MessageCircle, Send } from 'lucide-react';
+import { FilterPill } from '../components/ui/FilterPill';
 import { usersData } from '../utils/mockData';
 import styles from './Users.module.css';
 
 export const Users = () => {
   const [filterPlan, setFilterPlan] = useState('All');
-  
-  const filteredUsers = filterPlan === 'All' 
-    ? usersData 
-    : usersData.filter(u => u.plan === filterPlan);
+  const [filterCategory, setFilterCategory] = useState('All');
+  const [filterStatus, setFilterStatus] = useState('All');
+  const [selectedUser, setSelectedUser] = useState(null);
+
+  const filteredUsers = usersData.filter((u) => {
+    if (filterPlan !== 'All' && u.plan !== filterPlan) return false;
+    if (filterCategory !== 'All' && u.category !== filterCategory) return false;
+    if (filterStatus !== 'All' && u.status !== filterStatus) return false;
+    return true;
+  });
 
   const getStatusVariant = (status) => {
     switch(status) {
@@ -43,29 +51,37 @@ export const Users = () => {
             <Filter size={16} />
             <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>Filters</span>
           </div>
-          
-          <select 
-            className={styles.filterSelect}
+
+          <FilterPill
             value={filterPlan}
-            onChange={(e) => setFilterPlan(e.target.value)}
-          >
-            <option value="All">All Plans</option>
-            <option value="Premium">Premium</option>
-            <option value="Free">Free</option>
-          </select>
-          
-          <select className={styles.filterSelect}>
-            <option value="All">All Categories</option>
-            <option value="Serious Relationship">Serious Relationship</option>
-            <option value="Casual Dating">Casual Dating</option>
-          </select>
-          
-          <select className={styles.filterSelect}>
-            <option value="All">All Statuses</option>
-            <option value="Active">Active</option>
-            <option value="Flagged">Flagged</option>
-            <option value="Banned">Banned</option>
-          </select>
+            onChange={setFilterPlan}
+            options={[
+              { value: 'All', label: 'All Plans' },
+              { value: 'Premium', label: 'Premium' },
+              { value: 'Free', label: 'Free' },
+            ]}
+          />
+
+          <FilterPill
+            value={filterCategory}
+            onChange={setFilterCategory}
+            options={[
+              { value: 'All', label: 'All Categories' },
+              { value: 'Serious Relationship', label: 'Serious Relationship' },
+              { value: 'Casual Dating', label: 'Casual Dating' },
+            ]}
+          />
+
+          <FilterPill
+            value={filterStatus}
+            onChange={setFilterStatus}
+            options={[
+              { value: 'All', label: 'All Statuses' },
+              { value: 'Active', label: 'Active' },
+              { value: 'Flagged', label: 'Flagged' },
+              { value: 'Banned', label: 'Banned' },
+            ]}
+          />
         </div>
 
         <TableContainer>
@@ -83,7 +99,10 @@ export const Users = () => {
             </TableHead>
             <TableBody>
               {filteredUsers.map((user) => (
-                <TableRow key={user.id}>
+                <TableRow
+                  key={user.id}
+                  onClick={() => setSelectedUser(user)}
+                >
                   <TableCell>
                     <div className={styles.userProfileCell}>
                       <img src={user.avatar} alt={user.name} className={styles.avatar} />
@@ -120,6 +139,8 @@ export const Users = () => {
           </Table>
         </TableContainer>
       </Card>
+
+      <UserPanel user={selectedUser} onClose={() => setSelectedUser(null)} />
     </div>
   );
 };

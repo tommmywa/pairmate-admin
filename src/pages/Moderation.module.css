@@ -109,3 +109,113 @@
   flex-direction: column;
   gap: var(--space-sm);
 }
+
+/* ── Action buttons ──────────────────────────────────────────────────────────── */
+.actionBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  height: 38px;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--color-hairline);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  text-align: left;
+}
+
+.actionBtn:hover {
+  background-color: var(--color-surface-strong);
+}
+
+.actionChevron {
+  margin-left: auto;
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.actionBan {
+  color: var(--color-semantic-down);
+  border-color: var(--color-semantic-down);
+}
+
+.actionBan:hover {
+  background-color: var(--danger-light);
+}
+
+/* ── Confirm row ─────────────────────────────────────────────────────────────── */
+.confirmRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  animation: expandIn 0.18s ease;
+}
+
+@keyframes expandIn {
+  from { opacity: 0; transform: scaleY(0.85); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+
+.confirmLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+  flex: 1;
+}
+
+.confirmBtns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.confirmNo,
+.confirmYes {
+  padding: 5px 12px;
+  border-radius: var(--rounded-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.confirmNo {
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-hairline);
+}
+
+.confirmNo:hover {
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+}
+
+.confirmYes {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.confirmYes_success { background-color: var(--color-semantic-up); }
+.confirmYes_warning { background-color: var(--color-accent-yellow); color: var(--color-ink); }
+.confirmYes_danger  { background-color: var(--color-semantic-down); }
+
+.confirmYes:hover { opacity: 0.85; }

@@ -2,9 +2,45 @@ import React, { useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
-import { Send } from 'lucide-react';
+import { Send, Check } from 'lucide-react';
 import { ticketsData } from '../utils/mockData';
 import styles from './Support.module.css';
+
+// ── Resolve button ────────────────────────────────────────────────────────────
+const ResolveButton = ({ ticketId }) => {
+  // state per ticket: idle | loading | resolved
+  const [state, setState] = useState('idle');
+
+  const handleClick = () => {
+    if (state !== 'idle') return;
+    setState('loading');
+    setTimeout(() => setState('resolved'), 2000);
+  };
+
+  if (state === 'resolved') {
+    return (
+      <button className={`${styles.resolveBtn} ${styles.resolveBtnDone}`} disabled>
+        <Check size={14} />
+        Resolved
+      </button>
+    );
+  }
+
+  if (state === 'loading') {
+    return (
+      <button className={`${styles.resolveBtn} ${styles.resolveBtnLoading}`} disabled>
+        <span className={styles.spinner} />
+        Marking resolved…
+      </button>
+    );
+  }
+
+  return (
+    <button className={styles.resolveBtn} onClick={handleClick}>
+      Mark Resolved
+    </button>
+  );
+};
 
 export const Support = () => {
   const [activeTicket, setActiveTicket] = useState(ticketsData[0]);
@@ -57,7 +93,7 @@ export const Support = () => {
               <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1.125rem' }}>{activeTicket.subject}</h3>
               <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{activeTicket.user}</span>
             </div>
-            <Button variant="outline" size="sm">Mark Resolved</Button>
+            <ResolveButton key={activeTicket.id} ticketId={activeTicket.id} />
           </div>
           
           <div className={styles.chatContainer}>
