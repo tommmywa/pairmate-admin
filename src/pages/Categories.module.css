@@ -6,7 +6,7 @@
 }
 
 .pageTitle {
-  font-size: 36px; /* display-sm */
+  font-size: 36px;
   font-weight: 400;
   color: var(--color-ink);
   margin-bottom: var(--space-xs);
@@ -15,14 +15,20 @@
 
 .pageSubtitle {
   color: var(--color-body);
-  font-size: 16px; /* body-md */
+  font-size: 16px;
 }
 
+/* Desktop table / Mobile card toggle */
+.tableView { display: block; }
+.cardView  { display: none; }
+
+/* ── Toggle switch ───────────────────────────────────────────────────────────── */
 .toggleSwitch {
   position: relative;
   display: inline-block;
   width: 44px;
   height: 24px;
+  flex-shrink: 0;
 }
 
 .toggleSwitch input {
@@ -63,7 +69,62 @@ input:checked + .slider:before {
   transform: translateX(20px);
 }
 
+/* ── Mobile category cards ───────────────────────────────────────────────────── */
+.catCard {
+  padding: var(--space-base);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.catCard:last-child { border-bottom: none; }
+
+.catCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.catCardName {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-ink);
+}
+
+.catCardMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-body);
+}
+
+.catCardStat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.catCardStatLabel {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.catCardDot {
+  color: var(--color-hairline);
+}
+
+.catCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 @media (max-width: 768px) {
-  .pageHeader { flex-direction: column; align-items: flex-start; gap: var(--space-base); }
+  .pageHeader { flex-direction: column; align-items: flex-start; gap: var(--space-base); margin-bottom: var(--space-xl); }
   .pageTitle { font-size: 26px; }
+  .tableView { display: none; }
+  .cardView  { display: block; }
 }

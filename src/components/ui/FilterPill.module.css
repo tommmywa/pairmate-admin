@@ -55,6 +55,17 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  /* Prevent clipping off right edge of viewport */
+  max-width: calc(100vw - 32px);
+}
+
+@media (max-width: 768px) {
+  .dropdown {
+    /* Anchor to right side if pill is near right edge */
+    left: auto;
+    right: 0;
+    min-width: 160px;
+  }
 }
 
 .option {

@@ -272,40 +272,60 @@ const LandingView = ({ onNew }) => {
         <div className={styles.tableHeader}>
           <h3 className={styles.tableTitle}>Past Broadcasts</h3>
         </div>
-        <TableContainer>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeader>Title</TableHeader>
-                <TableHeader>Segment</TableHeader>
-                <TableHeader>Method</TableHeader>
-                <TableHeader>Sent</TableHeader>
-                <TableHeader>Recipients</TableHeader>
-                <TableHeader>Opens</TableHeader>
-                <TableHeader>Open Rate</TableHeader>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {broadcastsData.map(b => (
-                <TableRow key={b.id}>
-                  <TableCell>
-                    <span className={styles.broadcastTitle}>{b.title}</span>
-                  </TableCell>
-                  <TableCell>{b.segment}</TableCell>
-                  <TableCell>
-                    <Badge variant="neutral">{b.method}</Badge>
-                  </TableCell>
-                  <TableCell>{b.sent}</TableCell>
-                  <TableCell>{b.recipients.toLocaleString()}</TableCell>
-                  <TableCell>{b.opens.toLocaleString()}</TableCell>
-                  <TableCell>
-                    <span className={styles.openRate}>{getOpenRate(b.opens, b.recipients)}</span>
-                  </TableCell>
+
+        {/* Desktop table */}
+        <div className={styles.tableView}>
+          <TableContainer>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableHeader>Title</TableHeader>
+                  <TableHeader>Segment</TableHeader>
+                  <TableHeader>Method</TableHeader>
+                  <TableHeader>Sent</TableHeader>
+                  <TableHeader>Recipients</TableHeader>
+                  <TableHeader>Opens</TableHeader>
+                  <TableHeader>Open Rate</TableHeader>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+              </TableHead>
+              <TableBody>
+                {broadcastsData.map(b => (
+                  <TableRow key={b.id}>
+                    <TableCell><span className={styles.broadcastTitle}>{b.title}</span></TableCell>
+                    <TableCell>{b.segment}</TableCell>
+                    <TableCell><Badge variant="neutral">{b.method}</Badge></TableCell>
+                    <TableCell>{b.sent}</TableCell>
+                    <TableCell>{b.recipients.toLocaleString()}</TableCell>
+                    <TableCell>{b.opens.toLocaleString()}</TableCell>
+                    <TableCell><span className={styles.openRate}>{getOpenRate(b.opens, b.recipients)}</span></TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </div>
+
+        {/* Mobile card list */}
+        <div className={styles.cardView}>
+          {broadcastsData.map(b => (
+            <div key={b.id} className={styles.broadcastCard}>
+              <div className={styles.broadcastCardTop}>
+                <span className={styles.broadcastTitle}>{b.title}</span>
+                <span className={styles.openRate}>{getOpenRate(b.opens, b.recipients)}</span>
+              </div>
+              <div className={styles.broadcastCardMeta}>
+                {b.segment} · <Badge variant="neutral">{b.method}</Badge>
+              </div>
+              <div className={styles.broadcastCardStats}>
+                <span>{b.recipients.toLocaleString()} recipients</span>
+                <span className={styles.broadcastCardDot}>·</span>
+                <span>{b.opens.toLocaleString()} opens</span>
+                <span className={styles.broadcastCardDot}>·</span>
+                <span>{b.sent}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </Card>
     </div>
   );

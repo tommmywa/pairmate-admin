@@ -23,6 +23,15 @@ export const CMS = () => {
     addToast(`${labels[activeSection]} published successfully.`, 'success');
   };
 
+  const sections = [
+    { key: 'landing',    label: 'Landing Page' },
+    { key: 'onboarding', label: 'Onboarding Flow' },
+    { key: 'faqs',       label: 'FAQs' },
+    { key: 'legal',      label: 'Legal & Privacy' },
+  ];
+
+  const sectionLabel = sections.find(s => s.key === activeSection)?.label ?? '';
+
   return (
     <div>
       <Toast toasts={toasts} removeToast={removeToast} />
@@ -31,38 +40,41 @@ export const CMS = () => {
         <p className={styles.pageSubtitle}>Edit copy and assets for the main application.</p>
       </div>
 
+      {/* Mobile tab bar */}
+      <div className={styles.mobileTabs}>
+        <div className={styles.mobileTabBar}>
+          {sections.map(s => (
+            <button
+              key={s.key}
+              className={`${styles.mobileTab} ${activeSection === s.key ? styles.mobileTabActive : ''}`}
+              onClick={() => setActiveSection(s.key)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className={styles.grid}>
-        <Card noPadding style={{ alignSelf: 'start' }}>
-          <div className={styles.sectionList} style={{ padding: '1rem' }}>
-            <div 
-              className={`${styles.sectionItem} ${activeSection === 'landing' ? styles.active : ''}`}
-              onClick={() => setActiveSection('landing')}
-            >
-              Landing Page
+        {/* Desktop sidebar */}
+        <div className={styles.sidebarCard}>
+          <Card noPadding style={{ alignSelf: 'start' }}>
+            <div className={styles.sectionList} style={{ padding: '1rem' }}>
+              {sections.map(s => (
+                <div
+                  key={s.key}
+                  className={`${styles.sectionItem} ${activeSection === s.key ? styles.active : ''}`}
+                  onClick={() => setActiveSection(s.key)}
+                >
+                  {s.label}
+                </div>
+              ))}
             </div>
-            <div 
-              className={`${styles.sectionItem} ${activeSection === 'onboarding' ? styles.active : ''}`}
-              onClick={() => setActiveSection('onboarding')}
-            >
-              Onboarding Flow
-            </div>
-            <div 
-              className={`${styles.sectionItem} ${activeSection === 'faqs' ? styles.active : ''}`}
-              onClick={() => setActiveSection('faqs')}
-            >
-              FAQs
-            </div>
-            <div 
-              className={`${styles.sectionItem} ${activeSection === 'legal' ? styles.active : ''}`}
-              onClick={() => setActiveSection('legal')}
-            >
-              Legal & Privacy
-            </div>
-          </div>
-        </Card>
+          </Card>
+        </div>
 
         <Card>
-          <CardHeader title={`Editing: ${activeSection === 'landing' ? 'Landing Page' : activeSection === 'onboarding' ? 'Onboarding Flow' : activeSection === 'faqs' ? 'FAQs' : 'Legal & Privacy'}`} />
+          <CardHeader title={`Editing: ${sectionLabel}`} />
           <CardContent>
             {activeSection === 'landing' && (
               <div className={styles.editorContainer}>
@@ -80,12 +92,8 @@ export const CMS = () => {
                 </div>
               </div>
             )}
-            {activeSection === 'faqs' && (
-              <FaqEditor />
-            )}
-            {activeSection === 'legal' && (
-              <LegalUploader />
-            )}
+            {activeSection === 'faqs' && <FaqEditor />}
+            {activeSection === 'legal' && <LegalUploader />}
             {activeSection !== 'landing' && activeSection !== 'faqs' && activeSection !== 'legal' && (
               <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
                 Content editor for {activeSection} loads here.

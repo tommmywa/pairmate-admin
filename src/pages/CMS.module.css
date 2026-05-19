@@ -3,7 +3,7 @@
 }
 
 .pageTitle {
-  font-size: 36px; /* display-sm */
+  font-size: 36px;
   font-weight: 400;
   color: var(--color-ink);
   margin-bottom: var(--space-xs);
@@ -12,7 +12,7 @@
 
 .pageSubtitle {
   color: var(--color-body);
-  font-size: 16px; /* body-md */
+  font-size: 16px;
 }
 
 .grid {
@@ -26,6 +26,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* On mobile, hide the sidebar card and show a tab bar instead */
+.sidebarCard { display: block; }
+.mobileTabs  { display: none; }
 
 .sectionList {
   display: flex;
@@ -52,6 +56,42 @@
   color: var(--color-on-dark);
 }
 
+/* ── Mobile tab bar ──────────────────────────────────────────────────────────── */
+.mobileTabBar {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--color-hairline);
+  margin-bottom: var(--space-lg);
+}
+
+.mobileTabBar::-webkit-scrollbar { display: none; }
+
+.mobileTab {
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-body);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.mobileTab:hover { color: var(--color-ink); }
+
+.mobileTabActive {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-primary);
+  font-weight: 600;
+}
+
 .editorContainer {
   display: flex;
   flex-direction: column;
@@ -66,7 +106,7 @@
 
 .label {
   font-weight: 600;
-  font-size: 14px; /* title-sm */
+  font-size: 14px;
   color: var(--color-ink);
 }
 
@@ -98,5 +138,10 @@
 
 @media (max-width: 768px) {
   .pageTitle { font-size: 26px; }
+  .pageHeader { margin-bottom: var(--space-xl); }
   .grid { grid-template-columns: 1fr; }
+  .sidebarCard { display: none; }
+  .mobileTabs  { display: block; }
+  .actions { flex-direction: column-reverse; }
+  .actions > * { width: 100%; justify-content: center; }
 }

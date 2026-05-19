@@ -320,3 +320,23 @@
   border-radius: var(--rounded-sm);
   padding: 8px 12px;
 }
+
+@media (max-width: 768px) {
+  .dropZone {
+    padding: 20px 16px;
+  }
+
+  .addBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .faqRowHeader {
+    padding: 12px 10px;
+    gap: 6px;
+  }
+
+  .faqFields {
+    padding: 12px 10px;
+  }
+}

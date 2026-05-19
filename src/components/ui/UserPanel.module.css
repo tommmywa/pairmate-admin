@@ -460,8 +460,45 @@
 
 @media (max-width: 768px) {
   .panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
     width: 100vw;
     min-width: unset;
     max-width: unset;
+    height: 92vh;
+    border-left: none;
+    border-top: 1px solid var(--color-hairline);
+    border-radius: var(--rounded-xl) var(--rounded-xl) 0 0;
+    animation: slideUp 0.25s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .panelHeader {
+    padding: 12px 16px;
+  }
+
+  /* Drag handle indicator */
+  .panelHeader::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    background-color: var(--color-hairline);
+    border-radius: var(--rounded-pill);
+    margin: 0 auto 12px;
+  }
+
+  .body {
+    padding: 16px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

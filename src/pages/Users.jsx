@@ -84,60 +84,106 @@ export const Users = () => {
           />
         </div>
 
-        <TableContainer>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeader>User</TableHeader>
-                <TableHeader>Location</TableHeader>
-                <TableHeader>Category</TableHeader>
-                <TableHeader>Plan</TableHeader>
-                <TableHeader>Status</TableHeader>
-                <TableHeader>Outbound Clicks</TableHeader>
-                <TableHeader>Join Date</TableHeader>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {filteredUsers.map((user) => (
-                <TableRow
-                  key={user.id}
-                  onClick={() => setSelectedUser(user)}
-                >
-                  <TableCell>
-                    <div className={styles.userProfileCell}>
-                      <img src={user.avatar} alt={user.name} className={styles.avatar} />
-                      <div className={styles.userInfo}>
-                        <span className={styles.userName}>{user.name}, {user.age}</span>
-                        <span className={styles.userEmail}>{user.email}</span>
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell>{user.location}</TableCell>
-                  <TableCell>{user.category}</TableCell>
-                  <TableCell>
-                    <Badge variant={getPlanVariant(user.plan)}>{user.plan}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={getStatusVariant(user.status)}>{user.status}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <div className={styles.contactIcons}>
-                      <div className={styles.contactBadge}>
-                        <MessageCircle size={14} color="#25D366" />
-                        {user.waClicks}
-                      </div>
-                      <div className={styles.contactBadge}>
-                        <Send size={14} color="#0088cc" />
-                        {user.tgClicks}
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell>{user.joinDate}</TableCell>
+        {/* Desktop table */}
+        <div className={styles.tableView}>
+          <TableContainer>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableHeader>User</TableHeader>
+                  <TableHeader>Location</TableHeader>
+                  <TableHeader>Category</TableHeader>
+                  <TableHeader>Plan</TableHeader>
+                  <TableHeader>Status</TableHeader>
+                  <TableHeader>Outbound Clicks</TableHeader>
+                  <TableHeader>Join Date</TableHeader>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+              </TableHead>
+              <TableBody>
+                {filteredUsers.map((user) => (
+                  <TableRow
+                    key={user.id}
+                    onClick={() => setSelectedUser(user)}
+                  >
+                    <TableCell>
+                      <div className={styles.userProfileCell}>
+                        <img src={user.avatar} alt={user.name} className={styles.avatar} />
+                        <div className={styles.userInfo}>
+                          <span className={styles.userName}>{user.name}, {user.age}</span>
+                          <span className={styles.userEmail}>{user.email}</span>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>{user.location}</TableCell>
+                    <TableCell>{user.category}</TableCell>
+                    <TableCell>
+                      <Badge variant={getPlanVariant(user.plan)}>{user.plan}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={getStatusVariant(user.status)}>{user.status}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <div className={styles.contactIcons}>
+                        <div className={styles.contactBadge}>
+                          <MessageCircle size={14} color="#25D366" />
+                          {user.waClicks}
+                        </div>
+                        <div className={styles.contactBadge}>
+                          <Send size={14} color="#0088cc" />
+                          {user.tgClicks}
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>{user.joinDate}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </div>
+
+        {/* Mobile card list */}
+        <div className={styles.cardView}>
+          {filteredUsers.map((user) => (
+            <div
+              key={user.id}
+              className={styles.userCard}
+              onClick={() => setSelectedUser(user)}
+            >
+              <div className={styles.userCardTop}>
+                <div className={styles.userProfileCell}>
+                  <img src={user.avatar} alt={user.name} className={styles.avatar} />
+                  <div className={styles.userInfo}>
+                    <span className={styles.userName}>{user.name}, {user.age}</span>
+                    <span className={styles.userEmail}>{user.email}</span>
+                  </div>
+                </div>
+                <div className={styles.userCardBadges}>
+                  <Badge variant={getPlanVariant(user.plan)}>{user.plan}</Badge>
+                  <Badge variant={getStatusVariant(user.status)}>{user.status}</Badge>
+                </div>
+              </div>
+              <div className={styles.userCardMeta}>
+                <span className={styles.userCardMetaItem}>{user.location}</span>
+                <span className={styles.userCardMetaDot}>·</span>
+                <span className={styles.userCardMetaItem}>{user.category}</span>
+              </div>
+              <div className={styles.userCardFooter}>
+                <div className={styles.contactIcons}>
+                  <div className={styles.contactBadge}>
+                    <MessageCircle size={13} color="#25D366" />
+                    {user.waClicks}
+                  </div>
+                  <div className={styles.contactBadge}>
+                    <Send size={13} color="#0088cc" />
+                    {user.tgClicks}
+                  </div>
+                </div>
+                <span className={styles.userCardDate}>{user.joinDate}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </Card>
 
       <UserPanel user={selectedUser} onClose={() => setSelectedUser(null)} />

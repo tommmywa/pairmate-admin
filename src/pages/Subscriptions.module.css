@@ -3,7 +3,7 @@
 }
 
 .pageTitle {
-  font-size: 36px; /* display-sm */
+  font-size: 36px;
   font-weight: 400;
   color: var(--color-ink);
   margin-bottom: var(--space-xs);
@@ -12,12 +12,12 @@
 
 .pageSubtitle {
   color: var(--color-body);
-  font-size: 16px; /* body-md */
+  font-size: 16px;
 }
 
 .plansGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--space-lg);
   margin-bottom: var(--space-xxl);
 }
@@ -80,7 +80,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  font-size: 16px; /* body-md */
+  font-size: 16px;
   color: var(--color-body);
 }
 
@@ -91,6 +91,21 @@
 .featureIcon {
   color: var(--color-primary);
 }
+
+/* ── Table card header ───────────────────────────────────────────────────────── */
+.tableCardHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Desktop table / Mobile card toggle */
+.tableView { display: block; }
+.cardView  { display: none; }
 
 /* ── Cancel action button ────────────────────────────────────────────────────── */
 .cancelBtn {
@@ -178,7 +193,44 @@
   opacity: 0.85;
 }
 
+/* ── Mobile subscription card ────────────────────────────────────────────────── */
+.subCard {
+  padding: var(--space-base);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.subCard:last-child { border-bottom: none; }
+
+.subCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.subCardName {
+  font-weight: 600;
+  color: var(--color-ink);
+  font-size: 15px;
+}
+
+.subCardEmail {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.subCardMeta {
+  font-size: 13px;
+  color: var(--color-body);
+}
+
 @media (max-width: 768px) {
   .pageTitle { font-size: 26px; }
   .plansGrid { grid-template-columns: 1fr; margin-bottom: var(--space-xl); }
+  .tableView { display: none; }
+  .cardView  { display: block; }
+  .cancelBtn { width: 100%; justify-content: center; }
 }

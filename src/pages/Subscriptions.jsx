@@ -43,18 +43,47 @@ const SubscriptionRow = ({ user, onToast }) => {
       <TableCell>2024-06-12</TableCell>
       <TableCell style={{ width: '240px' }}>
         {confirming ? (
-          <CancelConfirm
-            userName={user.name}
-            onConfirm={handleConfirm}
-            onCancel={handleCancel}
-          />
+          <CancelConfirm userName={user.name} onConfirm={handleConfirm} onCancel={handleCancel} />
         ) : (
-          <button className={styles.cancelBtn} onClick={() => setConfirming(true)}>
-            Cancel
-          </button>
+          <button className={styles.cancelBtn} onClick={() => setConfirming(true)}>Cancel</button>
         )}
       </TableCell>
     </TableRow>
+  );
+};
+
+// Mobile card for each subscription
+const SubscriptionCard = ({ user, onToast }) => {
+  const [confirming, setConfirming] = useState(false);
+
+  const handleConfirm = () => {
+    setConfirming(false);
+    onToast(`Subscription cancelled for ${user.name}.`, 'danger');
+  };
+
+  const handleCancel = () => {
+    setConfirming(false);
+    onToast('Cancellation aborted.', 'warning');
+  };
+
+  return (
+    <div className={styles.subCard}>
+      <div className={styles.subCardTop}>
+        <div>
+          <div className={styles.subCardName}>{user.name}</div>
+          <div className={styles.subCardEmail}>{user.email}</div>
+        </div>
+        <Badge variant="success">Active</Badge>
+      </div>
+      <div className={styles.subCardMeta}>
+        <span>Premium · Renews 2024-06-12</span>
+      </div>
+      {confirming ? (
+        <CancelConfirm userName={user.name} onConfirm={handleConfirm} onCancel={handleCancel} />
+      ) : (
+        <button className={styles.cancelBtn} onClick={() => setConfirming(true)}>Cancel Subscription</button>
+      )}
+    </div>
   );
 };
 
@@ -82,10 +111,7 @@ export const Subscriptions = () => {
       <Toast toasts={toasts} removeToast={removeToast} />
 
       {showGrantModal && (
-        <GrantPremiumModal
-          onClose={() => setShowGrantModal(false)}
-          onGrant={handleGrant}
-        />
+        <GrantPremiumModal onClose={() => setShowGrantModal(false)} onGrant={handleGrant} />
       )}
 
       <div className={styles.pageHeader}>
@@ -126,30 +152,41 @@ export const Subscriptions = () => {
       </div>
 
       <Card noPadding>
-        <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className={styles.tableCardHeader}>
           <h3 style={{ margin: 0, fontSize: '1.125rem' }}>Recent Premium Subscriptions</h3>
           <Button variant="outline" size="sm" icon={<Crown size={15} />} onClick={() => setShowGrantModal(true)}>
             {grantList.length > 0 ? `Grant Premium (${grantList.length})` : 'Grant Manual Premium'}
           </Button>
         </div>
-        <TableContainer>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeader>User</TableHeader>
-                <TableHeader>Plan</TableHeader>
-                <TableHeader>Status</TableHeader>
-                <TableHeader>Renewal Date</TableHeader>
-                <TableHeader style={{ width: '240px' }}>Actions</TableHeader>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {premiumUsers.map((user) => (
-                <SubscriptionRow key={user.id} user={user} onToast={addToast} />
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+
+        {/* Desktop table */}
+        <div className={styles.tableView}>
+          <TableContainer>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableHeader>User</TableHeader>
+                  <TableHeader>Plan</TableHeader>
+                  <TableHeader>Status</TableHeader>
+                  <TableHeader>Renewal Date</TableHeader>
+                  <TableHeader style={{ width: '240px' }}>Actions</TableHeader>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {premiumUsers.map((user) => (
+                  <SubscriptionRow key={user.id} user={user} onToast={addToast} />
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </div>
+
+        {/* Mobile card list */}
+        <div className={styles.cardView}>
+          {premiumUsers.map((user) => (
+            <SubscriptionCard key={user.id} user={user} onToast={addToast} />
+          ))}
+        </div>
       </Card>
     </div>
   );

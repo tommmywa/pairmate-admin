@@ -1,55 +1,169 @@
 .pageHeader {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-xxl);
 }
 
 .pageTitle {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.5px;
 }
 
 .pageSubtitle {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
+  color: var(--color-body);
+  font-size: 16px;
 }
 
 .section {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-xxl);
 }
 
 .sectionTitle {
-  font-size: 1.125rem;
+  font-size: 20px;
   font-weight: 600;
-  margin-bottom: 1rem;
-  color: var(--text-primary);
+  margin-bottom: var(--space-base);
+  color: var(--color-ink);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-base);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
 }
 
 .auditLog {
-  font-family: monospace;
+  font-family: var(--font-mono);
   font-size: 0.875rem;
+}
+
+.auditLogHead {
+  display: grid;
+  grid-template-columns: 160px 140px 1fr;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: var(--color-surface-soft);
+  font-weight: 600;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .logEntry {
   display: grid;
-  grid-template-columns: 150px 150px 1fr;
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--border-color);
+  grid-template-columns: 160px 140px 1fr;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-hairline);
+  gap: var(--space-sm);
 }
 
+.logEntry:last-child { border-bottom: none; }
+
 .logEntry:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--color-surface-soft);
 }
 
 .logTime {
-  color: var(--text-muted);
+  color: var(--color-muted);
+  font-size: 12px;
 }
 
 .logUser {
-  color: var(--accent-blue);
+  color: var(--color-ink);
   font-weight: 600;
+  font-size: 13px;
 }
 
 .logAction {
-  color: var(--text-primary);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+/* Desktop table / Mobile card toggle */
+.tableView { display: block; }
+.cardView  { display: none; }
+
+/* ── Mobile admin role cards ─────────────────────────────────────────────────── */
+.roleCard {
+  padding: var(--space-base);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.roleCard:last-child { border-bottom: none; }
+
+.roleCardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.roleCardName {
+  font-weight: 600;
+  color: var(--color-ink);
+  font-size: 15px;
+}
+
+.roleCardEmail {
+  font-size: 13px;
+  color: var(--color-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roleCardBadges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+/* ── Mobile audit log cards ──────────────────────────────────────────────────── */
+.auditCard {
+  padding: var(--space-base);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auditCard:last-child { border-bottom: none; }
+
+.auditCardAction {
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.auditCardMeta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  flex-wrap: wrap;
+}
+
+.auditCardUser {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 26px; }
+  .pageHeader { margin-bottom: var(--space-xl); }
+  .section { margin-bottom: var(--space-xl); }
+  .tableView { display: none; }
+  .cardView  { display: block; }
+  .auditLogHead { display: none; }
 }
